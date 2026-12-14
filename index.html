@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-beauty survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbe9ee,#2a1420);--card:light-dark(#fffafb,#3a1d2c);--ink:light-dark(#3d1430,#fbe7ef);--soft:light-dark(#8a5a73,#d9b3c6);--rose:light-dark(#e4789f,#f08db2);--plum:light-dark(#5b1a45,#f6c4d8);--gold:light-dark(#b8893b,#e7c27a);--line:light-dark(#f2cfdb,#5a2f45)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.2;margin:0}
+button,a.btn{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.hero{text-align:center;padding:8px 0 4px}
+.hero svg{width:min(240px,62vw);height:auto;display:block;margin:0 auto}
+.hero h1{font-size:clamp(30px,8vw,42px);color:var(--plum);margin-top:6px}
+.hero p{color:var(--soft);margin:6px 0 0}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:18px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));border-radius:99px;transition:width .4s}
+.step{font-size:14px;color:var(--soft);text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px 18px;margin-top:12px;box-shadow:0 18px 40px -24px rgba(120,30,80,.35)}
+.card h2{font-size:clamp(22px,5.6vw,27px);color:var(--plum);margin-bottom:6px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;border:1.5px solid var(--line);border-radius:18px;background:transparent;color:var(--ink);text-align:start;transition:all .2s}
+.opt::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--rose)}
+.opt.multi::before{border-radius:7px}
+.opt[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.opt[aria-pressed=true]::before{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 4px var(--rose)}
+.nav{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;min-height:52px;border-radius:99px;border:0;background:var(--plum);color:var(--card);font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 18px}
+.btn.ghost{flex:none;background:transparent;color:var(--soft);border:1.5px solid var(--line)}
+.btn.gold{background:linear-gradient(90deg,var(--gold),var(--rose));color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+input{width:100%;min-height:52px;font:inherit;font-size:16px;padding:10px 16px;border-radius:18px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.sendbox{display:grid;gap:10px;margin-top:14px}
+.small{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <svg viewBox="0 0 240 150" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6c4d8"/><stop offset="1" stop-color="#e4789f"/></linearGradient>
+      <linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#e7c27a"/><stop offset="1" stop-color="#b8893b"/></linearGradient></defs>
+      <ellipse cx="120" cy="138" rx="92" ry="9" fill="#e4789f" opacity=".18"/>
+      <circle cx="46" cy="70" r="16" fill="#f6c4d8"/><circle cx="34" cy="58" r="11" fill="#fbd9e5"/><circle cx="58" cy="56" r="10" fill="#fbd9e5"/><circle cx="46" cy="70" r="6" fill="url(#au)"/>
+      <circle cx="198" cy="78" r="13" fill="#f6c4d8"/><circle cx="208" cy="66" r="9" fill="#fbd9e5"/><circle cx="198" cy="78" r="5" fill="url(#au)"/>
+      <rect x="86" y="44" width="40" height="92" rx="14" fill="url(#g)"/><rect x="96" y="22" width="20" height="24" rx="5" fill="url(#au)"/><rect x="92" y="70" width="28" height="30" rx="6" fill="#fffafb" opacity=".85"/>
+      <rect x="134" y="80" width="46" height="56" rx="12" fill="#fbd9e5"/><rect x="132" y="70" width="50" height="14" rx="6" fill="url(#au)"/><rect x="142" y="98" width="30" height="20" rx="5" fill="#fffafb" opacity=".85"/>
+      <path d="M70 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="url(#au)"/><path d="M176 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="url(#au)"/>
+    </svg>
+    <h1>سؤالات سريعة على السكين كير الكوري</h1>
+    <p>دقيقة وحدة فقط · غير اختاري الجواب 🤍</p>
+  </header>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="step" id="stepTxt"></div>
+  <section class="card" id="card"></section>
+  <p class="small">الأجوبة كتمشي غير لصاحب المشروع، ونمرة التيليفون اختيارية.</p>
+</main>
+<script>
+{
+const Q=[
+ {id:"skin",t:"شنو أكبر مشكل فبشرتك؟",o:["حبوب ومسام","بقع وتصبغات","حساسية واحمرار","جفاف","تجاعيد","ما عندي حتى مشكل"]},
+ {id:"where",t:"منين شريتي السكين كير الكوري فآخر 6 شهور؟",m:1,h:"تقدري تختاري بزاف",o:["YesStyle","Parachezvous / Jumia / Marjane","صفحات إنستغرام / تيكتوك","بارافارماسي","شي واحد جاب ليا من برا","ما شريتش"]},
+ {id:"paid",t:"آخر طلبية أونلاين، شحال خلصتي فالمجموع مع التوصيل؟",o:["أقل من 200 درهم","200 – 400 درهم","400 – 700 درهم","700 – 1000 درهم","أكثر من 1000 درهم","ما عمري طلبت أونلاين"]},
+ {id:"wait",t:"شحال تسنيتي باش وصلاتك؟",skip:a=>a.paid==="ما عمري طلبت أونلاين",o:["أقل من سيمانة","1 – 2 سيمانات","2 – 3 سيمانات","أكثر من 3 سيمانات"]},
+ {id:"fees",t:"واش عمرك خلصتي الديوانة ولا شي مصاريف زايدة عند الاستلام؟",skip:a=>a.paid==="ما عمري طلبت أونلاين",o:["أه","لا","ما عرفتش"]},
+ {id:"prods",t:"شنو من هاد المنتوجات شريتي فآخر 6 شهور؟",m:1,h:"تقدري تختاري بزاف",o:["Beauty of Joseon Relief Sun","Anua Niacinamide","AXIS-Y Dark Spot","Arencia Vitamin C","Dr.Althea 345","COSRX Pimple Patch","Anua Cleansing Foam","medicube Zero Pore Pad","celimax Retinal","Purito Oat Gel Cream","ولا واحد"]},
+ {id:"price",t:"إيلا لقيتي Anua Niacinamide أصلي فالمغرب، يوصل ف 48 ساعة وتخلصي عند الاستلام، شحال كتشوفي ثمن معقول؟",o:["أقل من 150 درهم","150 – 190 درهم","190 – 230 درهم","230 – 270 درهم","أكثر من 270 درهم"]},
+ {id:"trust",t:"باش تثيقي فشي بوتيك جديدة، شنو المهم عندك؟",m:2,h:"اختاري جوج",o:["ضمانة أن المنتوج أصلي","الثمن","الخلاص عند الاستلام","التوصيل السريع","آراء وفيديوهات ديال البنات","نصيحة على بشرتي"]},
+ {id:"phone",t:"بغيتي نعلموك ملي نحلو؟",input:1,h:"اكتبي سميتك ولا نمرة الواتساب (اختياري)"}
+];
+const A={};let i=0;
+const card=document.getElementById("card"),prog=document.getElementById("prog"),stepTxt=document.getElementById("stepTxt");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const live=()=>Q.filter(q=>!(q.skip&&q.skip(A)));
+function render(){
+  const L=live(),q=L[i];
+  prog.style.width=Math.round(i/L.length*100)+"%";
+  if(!q)return done();
+  stepTxt.textContent="سؤال "+(i+1)+" من "+L.length;
+  const cur=A[q.id];
+  let body;
+  if(q.input){body='<input id="inp" autocomplete="off" value="'+esc(cur||"")+'">';}
+  else body='<div class="opts">'+q.o.map((o,k)=>{const on=q.m?(cur||[]).includes(o):cur===o;return '<button class="opt'+(q.m?' multi':'')+'" data-k="'+k+'" aria-pressed="'+on+'">'+esc(o)+'</button>'}).join("")+'</div>';
+  card.innerHTML='<h2>'+esc(q.t)+'</h2>'+(q.h?'<p class="hint">'+esc(q.h)+'</p>':'<p class="hint"></p>')+body+
+    '<div class="nav">'+(i?'<button class="btn ghost" id="back">رجوع</button>':'')+((q.m||q.input)?'<button class="btn" id="next">'+(q.input?'سالينا ✨':'التالي')+'</button>':'')+'</div>';
+  card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(q,q.o[+b.dataset.k]));
+  const bk=document.getElementById("back");if(bk)bk.onclick=()=>{i--;render()};
+  const nx=document.getElementById("next");
+  if(nx){nx.onclick=()=>{if(q.input)A[q.id]=document.getElementById("inp").value.trim();i++;render()};if(q.m)nx.disabled=!(A[q.id]||[]).length}
+  card.scrollIntoView({block:"nearest"});
+}
+function pick(q,o){
+  if(q.m){
+    let s=(A[q.id]||[]).slice();
+    const none=o==="ما شريتش"||o==="ولا واحد";
+    if(s.includes(o))s=s.filter(x=>x!==o);
+    else{ if(none)s=[o]; else{s=s.filter(x=>x!=="ما شريتش"&&x!=="ولا واحد"); if(q.m===2&&s.length>=2)s.shift(); s.push(o);} }
+    A[q.id]=s;render();
+  }else{A[q.id]=o;render();setTimeout(()=>{i++;render()},280)}
+}
+function text(){
+  return live().filter(q=>A[q.id]&&String(A[q.id]).length).map(q=>"• "+q.t+"\n  → "+(Array.isArray(A[q.id])?A[q.id].join("، "):A[q.id])).join("\n\n");
+}
+async function done(){
+  prog.style.width="100%";stepTxt.textContent="";
+  const t="KBSURVEY\n\n"+text();
+  card.innerHTML='<h2>كنصيفطو الأجوبة… 🌸</h2><p class="hint">ثانية وحدة</p>';
+  try{
+    const data={_subject:"KBSURVEY – جواب جديد",_template:"box",_captcha:"false"};
+    live().forEach((q,n)=>{if(A[q.id]&&String(A[q.id]).length)data[(n+1)+". "+q.t]=Array.isArray(A[q.id])?A[q.id].join("، "):A[q.id]});
+    const r=await fetch("https://formsubmit.co/ajax/ahmedakhzam6@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const j=await r.json();
+    if(r.ok&&String(j.success)==="true"){card.innerHTML='<h2>شكراً بزاف 🤍</h2><p class="hint">توصلنا بالأجوبة ديالك. نتي زوينة!</p>';return}
+  }catch(e){}
+  fallback(t);
+}
+function fallback(t){
+  const mail="https://mail.google.com/mail/?view=cm&fs=1&to=ahmedakhzam6@gmail.com&su=KBSURVEY&body="+encodeURIComponent(t);
+  const wa="https://wa.me/?text="+encodeURIComponent(t);
+  card.innerHTML='<h2>شكراً بزاف 🤍</h2><p class="hint">باقي خطوة وحدة: كليكي على الزر، ومن بعد كليكي "Envoyer / إرسال".</p>'+
+   '<div class="sendbox"><a class="btn gold" id="m" target="_blank" rel="noopener">صيفطي الأجوبة بالإيميل (Gmail)</a>'+
+   '<a class="btn" id="w" target="_blank" rel="noopener">ولا صيفطيهم فالواتساب</a>'+
+   '<button class="btn ghost" id="c">نسخ الأجوبة</button><button class="btn ghost" id="r">رجوع للأسئلة</button></div>'+
+   '<p class="small">الإيميل: ahmedakhzam6@gmail.com · الموضوع: KBSURVEY</p>';
+  document.getElementById("m").href=mail;
+  document.getElementById("w").href=wa;
+  document.getElementById("c").onclick=async e=>{try{await navigator.clipboard.writeText(t);e.target.textContent="تنسخات ✓"}catch(x){e.target.textContent="ما تنسخاتش، صيفطي بالإيميل"}};
+  document.getElementById("r").onclick=()=>{i=live().length-1;render()};
+}
+render();
+}
+</script>
+</body>
+</html>
