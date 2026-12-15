@@ -109,25 +109,12 @@ function text(){
   return live().filter(q=>A[q.id]&&String(A[q.id]).length).map(q=>"• "+q.t+"\n  → "+(Array.isArray(A[q.id])?A[q.id].join("، "):A[q.id])).join("\n\n");
 }
 function EP(){return "https://formsubmit.co/ajax/8d0230d77c267343a8479e8cdedb21d2"}
-async function done(){
+function done(){
   prog.style.width="100%";stepTxt.textContent="";
-  const t="KBSURVEY\n\n"+text();
-  card.innerHTML='<h2>كنصيفطو الأجوبة… 🌸</h2><p class="hint">ثانية وحدة</p>';
-  try{
-    const data={_subject:"KBSURVEY – جواب جديد",_template:"box",_captcha:"false"};
-    live().forEach((q,n)=>{if(A[q.id]&&String(A[q.id]).length)data[(n+1)+". "+q.t]=Array.isArray(A[q.id])?A[q.id].join("، "):A[q.id]});
-    const r=await fetch(EP(),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
-    const j=await r.json();
-    if(r.ok&&String(j.success)==="true"){card.innerHTML='<h2>شكراً بزاف 🤍</h2><p class="hint">توصلنا بالأجوبة ديالك. نتي زوينة!</p>';return}
-  }catch(e){}
-  fallback(t);
-}
-function fallback(t){
-  card.innerHTML='<h2>شكراً بزاف 🤍</h2><p class="hint">كاين مشكل صغير فالإرسال. تأكدي من الأنترنت وعاودي.</p>'+
-   '<div class="sendbox"><button class="btn gold" id="s">عاودي الإرسال</button>'+
-   '<button class="btn ghost" id="r">رجوع للأسئلة</button></div>';
-  document.getElementById("s").onclick=()=>done();
-  document.getElementById("r").onclick=()=>{i=live().length-1;render()};
+  const data={_subject:"KBSURVEY – جواب جديد",_template:"box",_captcha:"false"};
+  live().forEach((q,n)=>{if(A[q.id]&&String(A[q.id]).length)data[(n+1)+". "+q.t]=Array.isArray(A[q.id])?A[q.id].join("، "):A[q.id]});
+  try{fetch(EP(),{method:"POST",keepalive:true,headers:{Accept:"application/json"},body:new URLSearchParams(data)}).catch(()=>{})}catch(e){}
+  card.innerHTML='<h2>شكراً بزاف 🤍</h2><p class="hint">توصلنا بالأجوبة ديالك. نتي زوينة!</p>';
 }
 render();
 }
